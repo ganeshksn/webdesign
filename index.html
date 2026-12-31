@@ -642,6 +642,75 @@
         background: linear-gradient(to right, transparent, rgba(255, 107, 43, 0.25), transparent);
       }
     }
+
+    /* ── AI Security Section ───────────────────────────────────────── */
+    .ai-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .ai-card {
+      background: #fff;
+      border: 1px solid rgba(42, 18, 4, 0.07);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--trans-base), box-shadow var(--trans-base), border-color var(--trans-base);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .ai-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(255, 107, 43, 0.25);
+    }
+
+    .ai-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .ai-icon.orange { background: rgba(232, 87, 30, 0.12); color: var(--primary); }
+    .ai-icon.teal { background: rgba(245, 166, 35, 0.12); color: #F5A623; }
+    .ai-icon.violet { background: rgba(124, 58, 237, 0.12); color: #7C3AED; }
+    .ai-icon.navy { background: rgba(42, 18, 4, 0.08); color: #2A1204; }
+
+    .ai-card h5 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .ai-cta .ai-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 107, 43, 0.12);
+      border: 1px solid rgba(255, 107, 43, 0.30);
+      color: #FF6B2B;
+      padding: 0.35rem 1rem;
+      border-radius: 50rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 767px) {
+      .ai-grid { grid-template-columns: 1fr; }
+    }
   </style>
 
   <style>
@@ -690,6 +759,7 @@
                 <li><a href="website-security.html">Website Security</a></li>
                 <li><a href="wordpress-security.html">WordPress Security</a></li>
                 <li><a href="wordpress-themes-plugins.html">WordPress Themes &amp; Plugins</a></li>
+                <li><a href="ai-security.html">AI Security Audits</a></li>
                 <li><a href="digital-marketing.html">Digital Marketing</a></li>
                 <li><a href="mobile-apps.html">Mobile Apps</a></li>
               </ul>
@@ -721,6 +791,7 @@
           <li><a href="website-security.html">Website Security</a></li>
           <li><a href="wordpress-security.html">WordPress Security</a></li>
           <li><a href="wordpress-themes-plugins.html">WordPress Themes &amp; Plugins</a></li>
+          <li><a href="ai-security.html">AI Security Audits</a></li>
           <li><a href="digital-marketing.html">Digital Marketing</a></li>
           <li><a href="mobile-apps.html">Mobile Apps</a></li>
         </ul>
@@ -755,6 +826,10 @@
             <p class="mb-5">
               We ignite the most powerful growth engine you'll ever build —
               blazing-fast, retina-ready websites that rank, convert, and wow.
+            </p>
+            <p class="mb-5" style="color:rgba(255,255,255,0.82);font-size:1rem;">
+              AI-written code ships fast — and ships flaws. We audit &amp; harden AI-built websites, web apps &amp; platforms against vulnerabilities, exposed secrets &amp; injection attacks.
+              <a href="ai-security.html" style="color:#FF6B2B;font-weight:600;text-decoration:underline;margin-left:.5rem;">Learn more →</a>
             </p>
             <div class="d-flex align-items-center flex-wrap" style="gap:1rem;">
               <a href="contact.html" class="btn btn-primary">Start Your Project</a>
@@ -902,6 +977,48 @@
               <article class="industry-tile"><span class="industry-tile__icon mai-home-outline"></span><h5>Real Estate</h5><p>Listings that prompt action.</p></article>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── AI SECURITY ────────────────────────────────────────────────── -->
+    <section class="section-lg" id="ai-security" aria-labelledby="ai-security-title">
+      <div class="container">
+        <div class="section-header centered mb-5 wow fadeInUp">
+          <div class="badge-pill mb-3">Security Services</div>
+          <h2 id="ai-security-title" class="display-3 mb-3">Security Audits &amp; Hardening for <span class="text-primary">AI-Built Websites, Web Apps &amp; Platforms</span></h2>
+          <p class="text-secondary text-lg mb-0" style="max-width:660px;margin:0 auto;">AI writes code fast — and ships flaws fast. Hardcoded secrets, injection holes, broken auth, missing headers. We find every gap and harden your stack before attackers do.</p>
+        </div>
+
+        <div class="ai-grid wow fadeInUp">
+          <article class="ai-card">
+            <div class="ai-icon orange"><span class="mai-bug-outline"></span></div>
+            <h5 class="mb-2">Vulnerability &amp; API Security Audits</h5>
+            <p class="text-secondary mb-0">Deep penetration testing of AI-generated code and APIs — OWASP Top 10, broken access control, insecure endpoints, and misconfigurations caught before they're exploited.</p>
+          </article>
+          <article class="ai-card">
+            <div class="ai-icon teal"><span class="mai-lock-closed-outline"></span></div>
+            <h5 class="mb-2">Auth, Database &amp; Secret Key Hardening</h5>
+            <p class="text-secondary mb-0">Strengthen authentication, lock down database access, rotate and vault secret keys, and enforce least-privilege access across your platform.</p>
+          </article>
+          <article class="ai-card">
+            <div class="ai-icon violet"><span class="mai-shield-checkmark-outline"></span></div>
+            <h5 class="mb-2">WAF, SSL/TLS &amp; Security Header Setup</h5>
+            <p class="text-secondary mb-0">Web application firewall, enforced TLS encryption, and hardened HTTP headers (CSP, HSTS, X-Frame-Options, CORS) against modern attacks.</p>
+          </article>
+          <article class="ai-card">
+            <div class="ai-icon navy"><span class="mai-code-working"></span></div>
+            <h5 class="mb-2">AI Code Flaw &amp; Injection Remediation</h5>
+            <p class="text-secondary mb-0">Remediate AI-introduced flaws — SQL/NoSQL injection, XSS, SSRF, insecure deserialization, and hallucinated-dependency risks in generated code.</p>
+          </article>
+        </div>
+
+        <div class="ai-cta text-center mt-5 wow fadeInUp">
+          <span class="ai-eyebrow">Enterprise-grade protection at minimal prices</span>
+          <h3 class="mb-3">Secure your AI-built platform today</h3>
+          <p class="mb-4 text-secondary">From vulnerable AI output to a hardened, production-ready stack.</p>
+          <a href="ai-security.html" class="btn btn-primary mr-3">Get a Free Security Audit →</a>
+          <a href="contact.html" class="btn btn-outline">Contact Us</a>
         </div>
       </div>
     </section>
